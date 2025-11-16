@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كورس اللياقة البدنية - مدربك الشخصي</title>
+
+  <!-- خط Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root { --accent: #ef4444; }
+    html, body { font-family: 'Tajawal', sans-serif; scroll-behavior: smooth; }
+
+    /* HERO gradient */
+    .hero-bg { background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0)); }
+
+    .spacious { padding-top:5rem; padding-bottom:5rem; }
+    @media(min-width:768px){ .spacious { padding-top:7rem; padding-bottom:7rem; } }
+
+    .card-bg { background: rgba(255,255,255,0.95); border-radius: 14px; }
+
+    /* Transform Section */
+    .transform-grid {
+      display: grid;
+      gap: 2rem;
+    }
+    @media(min-width:768px){
+      .transform-grid {
+        grid-template-columns: 1fr; /* عمود واحد لكل عميل */
+      }
+    }
+    .client-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    @media(min-width:768px){
+      .client-row {
+        flex-direction: row; /* قبل/بعد جنب بعض */
+      }
+    }
+    .transform-item {
+      flex: 1;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      background: white;
+      text-align: center;
+    }
+    .transform-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+    .caption {
+      padding: 0.75rem 1rem;
+    }
+
+    /* PACKAGES & FEATURES */
+    .card-bg { background: rgba(255,255,255,0.95); }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- NAV -->
+  <nav class="px-6 md:px-12 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center text-white font-bold overflow-hidden;">
+        <img src="img/me.jpeg" alt="مدربك الشخصي" class="w-full h-full object-cover"/>
+      </div>
+      <div>
+        <a class="text-xl font-extrabold">مصطفى السيد</a>
+        <p class="text-xs text-gray-500">Online coach</p>
+      </div>
+    </div>
+
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#packages" class="text-gray-600 hover:text-gray-900">الباقات</a>
+      <a href="#transform" class="text-gray-600 hover:text-gray-900">التحوّلات</a>
+      <a href="#subscribe" class="text-gray-600 hover:text-gray-900">اشترك</a>
+      <a href="#contact" class="bg-red-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-red-700 transition">احجز الآن</a>
+    </div>
+
+    <div class="md:hidden">
+      <button aria-label="قائمة" class="px-3 py-2 border rounded-lg">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="min-h-screen grid grid-cols-1 md:grid-cols-2">
+    <div class="flex flex-col justify-center p-8 md:p-20 spacious hero-bg">
+      <p class="text-sm uppercase tracking-wider text-gray-500 font-medium mb-4">المدرب الشخصي — تدريب احترافي</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+        ابني جسمك<br><span style="color:var(--accent)">وصقل شخصيتك</span>
+      </h1>
+      <p class="text-gray-600 text-lg max-w-xl mb-8">
+        برنامج تدريب وغذاء مخصص حسب جسمك وجدولك — نتائج واضحة، دعم يومي، ومتابعة عملية. مناسب للمبتدئين والمتمرّسين.
+      </p>
+      <div class="flex gap-4 items-center">
+        <a href="#subscribe" class="inline-flex items-center gap-3 bg-red-600 text-white px-8 py-4 rounded-full text-lg font-bold shadow-lg hover:bg-red-700 transition">
+          اشترك الآن
+        </a>
+        <a href="#packages" class="px-5 py-3 rounded-full border font-semibold text-gray-700 hover:bg-gray-100 transition">اطّلع على الباقات</a>
+      </div>
+      <p class="text-sm text-gray-400 mt-10">استشارة أولية مجانية — مقيدة بعدد الأماكن</p>
+    </div>
+    <div class="relative h-96 md:h-auto">
+      <div class="absolute inset-0">
+        <img src="img/walp.jpeg" alt="خلفية واجهة" class="w-full h-full object-cover"/>
+        <div class="absolute inset-0 bg-black/25 md:bg-black/30"></div>
+      </div>
+      <div class="absolute bottom-8 left-6 md:left-12 text-white text-right">
+        <h3 class="text-2xl md:text-4xl font-bold mb-2">ابدأ رحلتك</h3>
+        <p class="text-sm md:text-base max-w-xs">خطة شخصية، متابعة أسبوعية، ونتائج قابلة للقياس.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section class="py-16 md:py-24 px-6 md:px-20 text-center">
+    <div class="max-w-4xl mx-auto grid gap-6 md:grid-cols-3">
+      <div class="p-6 border rounded-2xl shadow-sm hover:shadow-md transition card-bg">
+        <h4 class="font-semibold text-lg mb-2">خطة مخصصة</h4>
+        <p class="text-gray-600 text-sm">تُبنى على قياساتك وأهدافك مع تعديل أسبوعي.</p>
+      </div>
+      <div class="p-6 border rounded-2xl shadow-sm hover:shadow-md transition card-bg">
+        <h4 class="font-semibold text-lg mb-2">تغذية عملية</h4>
+        <p class="text-gray-600 text-sm">سلسلة وجبات واقعية، بدون حرمان — للأكل الحقيقي.</p>
+      </div>
+      <div class="p-6 border rounded-2xl shadow-sm hover:shadow-md transition card-bg">
+        <h4 class="font-semibold text-lg mb-2">متابعة نتائج</h4>
+        <p class="text-gray-600 text-sm">قياس التقدم بالأرقام والصور كل أسبوعين.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSFORM SLIDER -->
+  <section id="transform" class="py-16 md:py-24 px-6 md:px-20 bg-gray-50">
+    <div class="max-w-5xl mx-auto text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold mb-3">تحوّلات عملائي</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">شهادات واقعية وصور قبل وبعد — استخدم الأسهم للتنقل</p>
+    </div>
+
+    <div class="transform-grid" tabindex="0">
+      <!-- عميل 1 -->
+      <div class="client-row">
+        <div class="transform-item">
+          <img src="img/t00.jpeg" alt="قبل"/>
+          <div class="caption">
+            <p class="italic text-gray-700">"خسرت 10 كيلو وشعرت بطاقة أعلى"</p>
+            <p class="font-semibold"><strong>قبل</strong></p>
+          </div>
+        </div>
+        <div class="transform-item">
+          <img src="img/t01.jpeg" alt="بعد"/>
+          <div class="caption">
+            <p class="italic text-gray-700">"نتيجة مذهلة بعد البرنامج"</p>
+            <p class="font-semibold"><strong>بعد</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- عميل 2 -->
+      <div class="client-row">
+        <div class="transform-item">
+          <img src="img/tr3.jpeg" alt="قبل"/>
+          <div class="caption">
+            <p class="italic text-gray-700">"تحسّن شكل الجسم وزادت قوتي"</p>
+            <p class="font-semibold"><strong>قبل</strong>  (ب)</p>
+          </div>
+        </div>
+        <div class="transform-item">
+          <img src="img/tr33.jpeg" alt="بعد"/>
+          <div class="caption">
+            <p class="italic text-gray-700">"تحسّن الأداء واللياقة"</p>
+            <p class="font-semibold"><strong>بعد</strong>/p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" class="py-20 px-6 md:px-20">
+    <div class="max-w-6xl mx-auto text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold mb-3">باقات مرنة تناسبك</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">اختر الباقة المناسبة: متابعة شهرية، تدريب شخصي، أو باقة النتيجة المضمونة.</p>
+    </div>
+    <div class="max-w-6xl mx-auto grid gap-8 md:grid-cols-3">
+      <div class="p-6 border rounded-2xl text-right card-bg">
+        <h3 class="font-bold text-xl mb-2">باقة البداية</h3>
+        <p class="text-2xl font-extrabold text-gray-900 mb-4">EGP 499<span class="text-sm font-medium text-gray-500"> / شهر</span></p>
+        <ul class="text-gray-600 mb-6 space-y-2">
+          <li>خطة تدريب مبدئية</li>
+          <li>قائمة طعام بسيطة</li>
+          <li>متابعة أسبوعية</li>
+        </ul>
+        <a href="#subscribe" class="block bg-red-600 text-white text-center py-3 rounded-full font-semibold hover:bg-red-700 transition">اختر هذه</a>
+      </div>
+      <div class="p-6 border-2 border-red-600 rounded-2xl text-right bg-white shadow-lg">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-xl">باقة المتابعة</h3>
+          <span class="text-sm text-red-600 font-semibold">الأكثر رواجاً</span>
+        </div>
+        <p class="text-2xl font-extrabold text-gray-900 mb-4">EGP 999<span class="text-sm font-medium text-gray-500"> / شهر</span></p>
+        <ul class="text-gray-600 mb-6 space-y-2">
+          <li>خطة تدريب متقدمة</li>
+          <li>قائمة تغذية يومية</li>
+          <li>اتصال مباشر للمتابعة</li>
+        </ul>
+        <a href="#subscribe" class="block bg-red-600 text-white text-center py-3 rounded-full font-semibold hover:bg-red-700 transition">اختر هذه</a>
+      </div>
+      <div class="p-6 border rounded-2xl text-right card-bg">
+        <h3 class="font-bold text-xl mb-2">باقة النتيجة</h3>
+        <p class="text-2xl font-extrabold text-gray-900 mb-4">EGP 1,799<span class="text-sm font-medium text-gray-500"> / شهر</span></p>
+        <ul class="text-gray-600 mb-6 space-y-2">
+          <li>جلسات تدريبية 1:1</li>
+          <li>برنامج تغذية مفصل</li>
+          <li>تقرير جسم وصور شهرية</li>
+        </ul>
+        <a href="#subscribe" class="block bg-red-600 text-white text-center py-3 rounded-full font-semibold hover:bg-red-700 transition">اختر هذه</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE -->
+  <section id="subscribe" class="py-16 md:py-24 px-6 md:px-20 bg-red-600 text-white text-center">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">ابدأ التغيير — استشارة مجانية</h2>
+      <p class="text-red-100 mb-8">أدخل بريدك أو رقمك وسأتواصل معك لتحديد موعد ومقاس الخطة.</p>
+      <form class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        <input type="text" placeholder="اسمك الكامل" class="px-4 py-3 rounded-full text-black md:col-span-1" required />
+        <input type="email" placeholder="بريدك الإلكتروني" class="px-4 py-3 rounded-full text-black md:col-span-1" required />
+        <button type="submit" class="bg-white text-red-600 font-semibold px-6 py-3 rounded-full md:col-span-1 hover:bg-gray-100 transition">احجز استشارة</button>
+      </form>
+      <p class="text-sm text-red-200 mt-6">مقاعد محدودة — أضمن لك استجابة خلال 48 ساعة عمل.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="py-10 text-center text-gray-500 text-sm bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <p>© 2025 مدربك الشخصي. جميع الحقوق محفوظة.</p>
+      <p class="mt-3">البريد: <a href="mailto:you@example.com" class="text-gray-700 hover:underline">you@example.com</a> — إنستجرام: @yourhandle</p>
+    </div>
+  </footer>
+
+  <!-- JS: تحكم بالكيبورد -->
+  <script>
+    const transformSection = document.querySelector('.transform-grid');
+    transformSection.addEventListener('keydown', e => {
+      const gap = 16; // مسافة التنقل
+      if(e.key === "ArrowLeft") transformSection.scrollBy({ left: -gap, behavior: 'smooth' });
+      if(e.key === "ArrowRight") transformSection.scrollBy({ left: gap, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
